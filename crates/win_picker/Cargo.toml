@@ -1,0 +1,18 @@
+[package]
+name = "win_picker"
+description = "Windows native file/folder dialog wrapper using rustyfiles_dialog.dll with automatic rfd fallback"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rfd = { version = "0.18.0", default-features = false }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }

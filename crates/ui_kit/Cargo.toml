@@ -1,0 +1,10 @@
+[package]
+name = "ui_kit"
+description = "Shared egui 0.38 design system, vector icons, smooth motion primitives, and Windows multi-size .ico build script"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+egui = { version = "0.38.1", default-features = false }

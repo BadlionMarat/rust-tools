@@ -1,0 +1,34 @@
+[package]
+name = "ultrapack"
+description = "Multi-threaded universal Windows archiver (.zip, .7z, .tar.zst) with archive inspector and cascading Explorer context menu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+build = "../ui_kit/windows_icon.rs"
+
+[build-dependencies]
+image = { version = "0.25", default-features = false, features = ["ico"] }
+ui_kit = { path = "../ui_kit" }
+
+[dependencies]
+ui_kit = { path = "../ui_kit" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crc32fast = "1"
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts"] }
+flate2 = "1"
+libdeflater = "1"
+rayon = "1"
+sevenz-rust2 = "0.20"
+tar = "0.4"
+walkdir = "2"
+win_picker = { path = "../win_picker" }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_System_Registry",
+    "Win32_UI_Shell",
+] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+zstd = { version = "0.13", features = ["zstdmt"] }
